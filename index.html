@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Portfolio</title>
+        <link rel="stylesheet" href="style.css">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <nav class="nav">
+            <div class="nav-container">
+                <h1 class="logo"> Hakshitha Portfolio</h1>
+                <ul class="nav-links">
+                    <li><a href="#home" >Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+        <section id="home" class="home">
+            <h2>Hi, I'm <span>Hakshitha Thamizhchelvan</span></h2>
+
+            <p>
+               I build modern, responsive, and interactive full-stack web experiences.
+               Passionate about transforming ideas into end-to-end applications.
+            </p>
+
+        </section>
+        <section id="about" class="about">
+            <div class="container">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div class="right-side">
+                        <h3>Passionate Web Development Learner</h3>
+
+                        <p>
+                            I am currently learning Web Development with a strong focus on HTML, CSS, and JavaScript. I enjoy designing clean, responsive, and interactive websites while improving my coding and design skills.
+
+                        </p>
+
+                        <p>
+                            Through hands-on practice and small projects, I am learning how to structure web pages, style them effectively, and add basic interactivity. This portfolio represents my learning journey and the progress I am making step by step.
+                        </p>
+
+                    </div>
+                    <div class="left-side">
+                        <div class="featue-card">
+                            <h4>HTML & CSS</h4>
+                            <p>Creating well-structured, responsive, and visually clean web pages.</p>
+                        </div>
+                        <div class="featue-card">
+                            <h4>JavaScript Basics</h4>
+                            <p>Adding interactivity and basic functionality to websites.</p>
+                        </div>
+                        <div  class="featue-card">
+                            <h4>Learning & Practice</h4>
+                            <p>Continuously improving skills through practice, projects, and exploration.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="skills">
+            <div class="container">
+                <h2 class="section-title">Skills</h2>
+                <p class="section-description">
+                    These are the technologies and concepts I am learning
+                    through my web development journey.
+                </p>
+               
+                <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>HTML</h3>
+                    <p>Beginner</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>CSS</h3>
+                    <p>Beginner</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>JavaScript</h3>
+                    <p>Learning</p>
+                </div>
+
+                <div class="skill-card">
+                    <h3>Figma</h3>
+                    <p>Basic</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects" class=" projects">
+            <div class="container">
+                <h2 class="section-title">Projects</h2>
+                <p>
+                   Here you can explore the projects and certifications I have completed while learning and practicing HTML, CSS, and JavaScript 
+                </p>
+                <div class="project-grid">
+                    <div class="project-card">
+                        <img src="project1.png">
+                        <h3>Spotify loginpage</h3>
+                        <p>Spotify Login Page – A responsive front-end project replicating Spotify’s login interface using HTML,CSS and JS. Focused on clean UI, layout alignment, and modern design principles</p>
+                        <a href="https://hakshitha-18.github.io/spotify-loginpage/">GitHub</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+       
+        <section id="contact" class="contact">
+            <div class="container">
+                <h2>Contact</h2>
+                <p>
+                    Feel free to reach out if you want to connect,
+                    collaborate, or give feedback.
+                </p>
+                <div>
+                    <div>
+                        <h3>Get in Touch</h3>
+
+                        <p>Email:<a href="mailto:hakshi2007@gmail.com">hakshi2007@gmail.com</a></p>
+                    </div>
+                    <div>
+                        <h3>Send a Message</h3>
+
+                        <form id="contact-form">
+                            <div>
+                                <label>Your Name</label>
+                                <input type="text" name="name" required>
+                            </div>
+
+                            <div>
+                                <label>Your Email</label>
+                                <input type="email" name="email" required>
+                            </div>
+
+                            <div>
+                                <label>Your Message</label>
+                                <textarea name="message" required></textarea>
+                            </div>
+
+                            <button type="submit">Send</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+        <script>
+            if (history.scrollRestoration) {
+                history.scrollRestoration = "manual";
+            }
+
+            window.addEventListener("load", () => {
+                window.scrollTo(0, 0);
+            });
+
+        (function () {
+        emailjs.init("tFuSJm8my2hUwVVIk"); 
+    })();
+
+    document.getElementById("contact-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        emailjs.sendForm(
+            "service_sldq6zu",   
+            "template_s1vnlio",  
+            this
+        ).then(
+            function () {
+                alert("Message sent successfully!");
+                document.getElementById("contact-form").reset();
+            },
+            function (error) {
+                alert("Failed to send message.");
+                console.log(error);
+            }
+        );
+    });
+        </script>
+
+
+    </body>
+</html>
